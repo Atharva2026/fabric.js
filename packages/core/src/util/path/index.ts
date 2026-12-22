@@ -902,7 +902,7 @@ export const parsePath = (pathString: string): TComplexPathData => {
       newCommand[0] =
         i > 0 && transformedCommand ? transformedCommand : commandLetter;
       for (let j = 0; j < commandLength; j++) {
-        newCommand[j + 1] = parseFloat(paramArr[i + j]);
+        newCommand[j + 1] = Number.parseFloat(paramArr[i + j]);
       }
       chain.push(newCommand);
     }
