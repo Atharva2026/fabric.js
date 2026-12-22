@@ -294,7 +294,8 @@ const objectsInActiveSelections: renderTestType = {
       angle: -10,
     });
 
-    new fabric.ActiveSelection([rect1, rect2]);
+    // constructing the selection assigns it as the group of both rects
+    void new fabric.ActiveSelection([rect1, rect2]);
 
     const canvasEl = rect1.toCanvasElement();
 
