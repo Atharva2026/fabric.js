@@ -130,9 +130,10 @@ $('drawing-mode-selector').onchange = function () {
 
   if (canvas.freeDrawingBrush) {
     canvas.freeDrawingBrush.color = drawingColorEl.value;
-    canvas.freeDrawingBrush.width = parseInt(drawingLineWidthEl.value, 10) || 1;
+    canvas.freeDrawingBrush.width =
+      Number.parseInt(drawingLineWidthEl.value, 10) || 1;
     canvas.freeDrawingBrush.shadow = new fabric.Shadow({
-      blur: parseInt(drawingShadowWidth.value, 10) || 0,
+      blur: Number.parseInt(drawingShadowWidth.value, 10) || 0,
       offsetX: 0,
       offsetY: 0,
       affectStroke: true,
@@ -148,24 +149,25 @@ drawingShadowColorEl.onchange = function () {
   canvas.freeDrawingBrush.shadow.color = this.value;
 };
 drawingLineWidthEl.onchange = function () {
-  canvas.freeDrawingBrush.width = parseInt(this.value, 10) || 1;
+  canvas.freeDrawingBrush.width = Number.parseInt(this.value, 10) || 1;
   this.previousSibling.querySelector('span').textContent = this.value;
 };
 drawingShadowWidth.onchange = function () {
-  canvas.freeDrawingBrush.shadow.blur = parseInt(this.value, 10) || 0;
+  canvas.freeDrawingBrush.shadow.blur = Number.parseInt(this.value, 10) || 0;
   this.previousSibling.querySelector('span').textContent = this.value;
 };
 drawingShadowOffset.onchange = function () {
-  canvas.freeDrawingBrush.shadow.offsetX = parseInt(this.value, 10) || 0;
-  canvas.freeDrawingBrush.shadow.offsetY = parseInt(this.value, 10) || 0;
+  canvas.freeDrawingBrush.shadow.offsetX = Number.parseInt(this.value, 10) || 0;
+  canvas.freeDrawingBrush.shadow.offsetY = Number.parseInt(this.value, 10) || 0;
   this.previousSibling.querySelector('span').textContent = this.value;
 };
 
 if (canvas.freeDrawingBrush) {
   canvas.freeDrawingBrush.color = drawingColorEl.value;
-  canvas.freeDrawingBrush.width = parseInt(drawingLineWidthEl.value, 10) || 1;
+  canvas.freeDrawingBrush.width =
+    Number.parseInt(drawingLineWidthEl.value, 10) || 1;
   canvas.freeDrawingBrush.shadow = new fabric.Shadow({
-    blur: parseInt(drawingShadowWidth.value, 10) || 0,
+    blur: Number.parseInt(drawingShadowWidth.value, 10) || 0,
     offsetX: 0,
     offsetY: 0,
     affectStroke: true,
