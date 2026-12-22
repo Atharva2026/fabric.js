@@ -36,7 +36,7 @@ fabric.Image.fromURL('../assets/pug.jpg').then((img) => {
   );
 
   $('img-width').oninput = function () {
-    img.scaleToWidth(parseInt(this.value, 10));
+    img.scaleToWidth(Number.parseInt(this.value, 10));
     patternSourceCanvas.setDimensions({
       width: img.getScaledWidth() + padding,
       height: img.getScaledHeight() + padding,
@@ -50,7 +50,7 @@ fabric.Image.fromURL('../assets/pug.jpg').then((img) => {
     canvas.requestRenderAll();
   };
   $('img-padding').oninput = function () {
-    padding = parseInt(this.value, 10);
+    padding = Number.parseInt(this.value, 10);
     patternSourceCanvas.setDimensions({
       width: img.getScaledWidth() + padding,
       height: img.getScaledHeight() + padding,
@@ -59,11 +59,11 @@ fabric.Image.fromURL('../assets/pug.jpg').then((img) => {
     canvas.requestRenderAll();
   };
   $('img-offset-x').oninput = function () {
-    pattern.offsetX = parseInt(this.value, 10);
+    pattern.offsetX = Number.parseInt(this.value, 10);
     canvas.requestRenderAll();
   };
   $('img-offset-y').oninput = function () {
-    pattern.offsetY = parseInt(this.value, 10);
+    pattern.offsetY = Number.parseInt(this.value, 10);
     canvas.requestRenderAll();
   };
   $('img-repeat').onclick = function () {
