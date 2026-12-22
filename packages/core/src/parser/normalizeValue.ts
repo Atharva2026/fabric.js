@@ -21,7 +21,7 @@ export function normalizeValue(
     if (value === NONE) {
       ouputValue = null;
     } else {
-      ouputValue = value.replace(/,/g, ' ').split(/\s+/).map(parseFloat);
+      ouputValue = value.replace(/,/g, ' ').split(/\s+/).map(Number.parseFloat);
     }
   } else if (attr === 'transformMatrix') {
     if (parentAttributes && parentAttributes.transformMatrix) {
@@ -39,7 +39,7 @@ export function normalizeValue(
       ouputValue = false;
     }
   } else if (attr === 'opacity') {
-    ouputValue = parseFloat(value);
+    ouputValue = Number.parseFloat(value);
     if (parentAttributes && typeof parentAttributes.opacity !== 'undefined') {
       ouputValue *= parentAttributes.opacity as number;
     }
@@ -72,5 +72,5 @@ export function normalizeValue(
       : parseUnit(value, fontSize);
   }
 
-  return !isArray && isNaN(parsed! as number) ? ouputValue : parsed!;
+  return !isArray && Number.isNaN(Number(parsed)) ? ouputValue : parsed!;
 }
