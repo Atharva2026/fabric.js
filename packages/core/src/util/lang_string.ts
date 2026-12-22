@@ -71,7 +71,7 @@ const graphemeSplitImpl = (textstring: string): string[] => {
 // taken from mdn in the charAt doc page.
 const getWholeChar = (str: string, i: number): string | false => {
   const code = str.charCodeAt(i);
-  if (isNaN(code)) {
+  if (Number.isNaN(code)) {
     return ''; // Position not found
   }
   if (code < 0xd800 || code > 0xdfff) {
