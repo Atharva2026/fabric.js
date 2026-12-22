@@ -28,9 +28,9 @@ export function parseFontDeclaration(
     oStyle.fontStyle = fontStyle;
   }
   if (fontWeight) {
-    oStyle.fontWeight = isNaN(parseFloat(fontWeight))
+    oStyle.fontWeight = Number.isNaN(Number.parseFloat(fontWeight))
       ? fontWeight
-      : parseFloat(fontWeight);
+      : Number.parseFloat(fontWeight);
   }
   if (fontSize) {
     oStyle.fontSize = parseUnit(fontSize);
