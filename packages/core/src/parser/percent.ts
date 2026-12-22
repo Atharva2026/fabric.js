@@ -8,7 +8,7 @@ import { capValue } from '../util/misc/capValue';
  */
 export function isPercent(value: string | null) {
   // /%$/ Matches strings that end with a percent sign (%)
-  return value && /%$/.test(value) && Number.isFinite(parseFloat(value));
+  return value && /%$/.test(value) && Number.isFinite(Number.parseFloat(value));
 }
 
 /**
@@ -25,7 +25,7 @@ export function parsePercent(
     typeof value === 'number'
       ? value
       : typeof value === 'string'
-        ? parseFloat(value) / (isPercent(value) ? 100 : 1)
-        : NaN;
+        ? Number.parseFloat(value) / (isPercent(value) ? 100 : 1)
+        : Number.NaN;
   return capValue(0, ifNaN(parsed, valueIfNaN), 1);
 }
