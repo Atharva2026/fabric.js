@@ -132,7 +132,7 @@ export class Shadow {
     const shadowStr = value.trim();
     const [, offsetX = 0, offsetY = 0, blur = 0] = (
       reOffsetsAndBlur.exec(shadowStr) || []
-    ).map((value) => parseFloat(value) || 0);
+    ).map((value) => Number.parseFloat(value) || 0);
     const color = (
       shadowStr.replace(reOffsetsAndBlur, '') || 'rgb(0,0,0)'
     ).trim();
