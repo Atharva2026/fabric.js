@@ -233,7 +233,7 @@ export class Textbox<
         charIndexNumber >= offset &&
         (!shouldLimit || charIndexNumber < nextOffset!)
       ) {
-        for (const property in lineStyles[charIndex]) {
+        if (Object.keys(lineStyles[charIndex] ?? {}).length > 0) {
           return false;
         }
       }
