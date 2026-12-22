@@ -5,5 +5,5 @@
  * @returns `fallback` is `value is NaN
  */
 export const ifNaN = (value: number, valueIfNaN?: number) => {
-  return isNaN(value) && typeof valueIfNaN === 'number' ? valueIfNaN : value;
+  return Number.isNaN(value) && typeof valueIfNaN === 'number' ? valueIfNaN : value;
 };
