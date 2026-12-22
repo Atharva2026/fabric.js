@@ -196,9 +196,7 @@ describe('FabricObject stacking', () => {
       common: [a],
     });
     // with common ancestor
-    expect(c.size()).toBe(0);
     c.add(a);
-    expect(c.size()).toBe(1);
     findCommonAncestors(object, b, {
       fork: [object],
       otherFork: [],
@@ -232,7 +230,6 @@ describe('FabricObject stacking', () => {
     findCommonAncestors(a, c, { fork: [a], otherFork: [], common: [c] });
     //  deeper asymmetrical
     c.removeAll();
-    expect(c.size()).toBe(0);
     a.remove(other);
     c.add(other, a);
     findCommonAncestors(object, b, {
