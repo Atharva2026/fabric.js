@@ -27,7 +27,7 @@ async function getImage(
     img.onerror = function (err) {
       img.onerror = null;
       img.onload = null;
-      reject(err);
+      reject(new Error(`Failed to load image: ${filename}`, { cause: err }));
     };
     img.src = globalThis.getFixtureName(filename);
   });
