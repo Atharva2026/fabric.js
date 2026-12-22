@@ -68,7 +68,7 @@ export function normalizeValue(
     return value === 'optimizeQuality';
   } else {
     parsed = isArray
-      ? (value as string[]).map(parseUnit)
+      ? (value as string[]).map((val) => parseUnit(val))
       : parseUnit(value, fontSize);
   }
 
