@@ -51,7 +51,7 @@ export abstract class StyledText<
         : { line: this.styles[lineIndex] };
     for (const p1 in obj) {
       for (const p2 in obj[p1]) {
-        for (const p3 in obj[p1][p2]) {
+        if (Object.keys(obj[p1][p2]).length > 0) {
           return false;
         }
       }
