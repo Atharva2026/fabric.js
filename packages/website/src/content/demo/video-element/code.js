@@ -64,11 +64,11 @@ video1El.play();
 video2El.play();
 
 // Older browsers might not implement mediaDevices at all, so we set an empty object first
-if (navigator.mediaDevices === undefined) {
+if (!navigator.mediaDevices) {
   navigator.mediaDevices = {};
 }
 
-if (navigator.mediaDevices.getUserMedia === undefined) {
+if (!navigator.mediaDevices.getUserMedia) {
   navigator.mediaDevices.getUserMedia = function (constraints) {
     // First get ahold of the legacy getUserMedia, if present
     var getUserMedia =
