@@ -72,7 +72,7 @@ export const rgb2Hsl = (
 };
 
 export const fromAlphaToFloat = (value = '1') =>
-  parseFloat(value) / (value.endsWith('%') ? 100 : 1);
+  Number.parseFloat(value) / (value.endsWith('%') ? 100 : 1);
 
 /**
  * Convert a value in the inclusive range [0, 255] to hex
