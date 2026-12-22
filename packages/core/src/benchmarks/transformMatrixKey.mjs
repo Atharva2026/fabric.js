@@ -52,11 +52,15 @@ class OldGroup extends Group {
 
 const newComplexObject = new FabricObject({ width: 100, height: 100 });
 const newComplexGroup = new Group([newComplexObject]);
-new Group([newComplexGroup]);
+const newOuterGroup = new Group([newComplexGroup]);
 
 const oldComplexObject = new OldObject({ width: 100, height: 100 });
 const oldComplexGroup = new OldGroup([oldComplexObject]);
-new OldGroup([oldComplexGroup]);
+const oldOuterGroup = new OldGroup([oldComplexGroup]);
+
+// nesting the groups makes the benchmarked objects resolve their group chain
+newOuterGroup.transformMatrixKey();
+oldOuterGroup.transformMatrixKey();
 
 const benchmark = (callback) => {
   const start = Date.now();
