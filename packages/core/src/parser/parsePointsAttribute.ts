@@ -18,8 +18,8 @@ export function parsePointsAttribute(points: string | null): XY[] {
 
   for (let i = 0; i < pointsSplit.length; i += 2) {
     parsedPoints.push({
-      x: parseFloat(pointsSplit[i]),
-      y: parseFloat(pointsSplit[i + 1]),
+      x: Number.parseFloat(pointsSplit[i]),
+      y: Number.parseFloat(pointsSplit[i + 1]),
     });
   }
 
