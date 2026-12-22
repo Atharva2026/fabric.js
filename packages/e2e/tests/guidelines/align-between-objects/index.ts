@@ -27,7 +27,7 @@ beforeAll(async (canvas) => {
     fill: 'yellow',
   });
 
-  new AligningGuidelines(canvas, {
+  void new AligningGuidelines(canvas, {
     width: 2,
     margin: 60,
   });
