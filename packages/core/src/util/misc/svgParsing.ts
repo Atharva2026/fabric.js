@@ -54,7 +54,7 @@ export const getSvgAttributes = (type: SVGElementName) => {
  */
 export const parseUnit = (value: string, fontSize = DEFAULT_SVG_FONT_SIZE) => {
   const unit = /\D{0,2}$/.exec(value);
-  const number = parseFloat(value);
+  const number = Number.parseFloat(value);
   const dpi = config.DPI;
   switch (unit?.[0] as SupportedSVGUnit) {
     case 'mm':
