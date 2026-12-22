@@ -50,10 +50,10 @@ export function getElementOffset(element: HTMLElement) {
   const elemStyle: CSSStyleDeclaration =
     getWindowFromElement(element)?.getComputedStyle(element, null) ||
     ({} as CSSStyleDeclaration);
-  offset.left += parseInt(elemStyle.borderLeftWidth, 10) || 0;
-  offset.top += parseInt(elemStyle.borderTopWidth, 10) || 0;
-  offset.left += parseInt(elemStyle.paddingLeft, 10) || 0;
-  offset.top += parseInt(elemStyle.paddingTop, 10) || 0;
+  offset.left += Number.parseInt(elemStyle.borderLeftWidth, 10) || 0;
+  offset.top += Number.parseInt(elemStyle.borderTopWidth, 10) || 0;
+  offset.left += Number.parseInt(elemStyle.paddingLeft, 10) || 0;
+  offset.top += Number.parseInt(elemStyle.paddingTop, 10) || 0;
 
   let box = { left: 0, top: 0 };
 
