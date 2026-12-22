@@ -350,7 +350,7 @@ export class Polyline<
     const x = this.pathOffset.x;
     const y = this.pathOffset.y;
 
-    if (!len || isNaN(this.points[len - 1].y)) {
+    if (!len || Number.isNaN(this.points[len - 1].y)) {
       // do not draw if no points or odd points
       // NaN comes from parseFloat of a empty string in parser
       return;
