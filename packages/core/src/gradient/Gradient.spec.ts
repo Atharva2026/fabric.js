@@ -567,12 +567,14 @@ describe('Gradient', () => {
       y2: 'Infinity',
     });
 
-    const object = new FabricObject({ width: 200, height: 200 });
-    const gradient = fromElement(element, object, { opacity: '' });
-    expect(gradient.coords.x1).toEqual(0.3);
-    expect(gradient.coords.y1).toEqual(0.1);
-    expect(gradient.coords.x2).toEqual(0.2);
-    expect(gradient.coords.y2).toEqual(1);
+    it('parses percentage and numeric coords', () => {
+      const object = new FabricObject({ width: 200, height: 200 });
+      const gradient = fromElement(element, object, { opacity: '' });
+      expect(gradient.coords.x1).toEqual(0.3);
+      expect(gradient.coords.y1).toEqual(0.1);
+      expect(gradient.coords.x2).toEqual(0.2);
+      expect(gradient.coords.y2).toEqual(1);
+    });
 
     it('top and left do not change the output', () => {
       const object = new FabricObject({
