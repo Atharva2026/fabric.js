@@ -144,7 +144,7 @@ export class Gradient<
   addColorStop(colorStops: Record<string, string>) {
     for (const position in colorStops) {
       this.colorStops.push({
-        offset: parseFloat(position),
+        offset: Number.parseFloat(position),
         color: colorStops[position],
       });
     }
@@ -226,7 +226,7 @@ export class Gradient<
       '',
     ].join(' ');
 
-    const sanitizeCoord = (value: unknown) => parseFloat(String(value));
+    const sanitizeCoord = (value: unknown) => Number.parseFloat(String(value));
 
     if (this.type === 'linear') {
       const { x1, y1, x2, y2 } = this.coords;
