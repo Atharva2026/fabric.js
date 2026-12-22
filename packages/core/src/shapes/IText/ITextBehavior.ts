@@ -771,7 +771,7 @@ export abstract class ITextBehavior<
           delete styleObj[i];
         }
         for (const char in this.styles[lineStart]) {
-          const numericChar = parseInt(char, 10);
+          const numericChar = Number.parseInt(char, 10);
           if (numericChar >= charEnd) {
             styleObj[numericChar - diff] = styleObj[char];
             delete styleObj[char];
@@ -820,7 +820,7 @@ export abstract class ITextBehavior<
   shiftLineStyles(lineIndex: number, offset: number) {
     const clonedStyles = Object.assign({}, this.styles);
     for (const line in this.styles) {
-      const numericLine = parseInt(line, 10);
+      const numericLine = Number.parseInt(line, 10);
       if (numericLine > lineIndex) {
         this.styles[numericLine + offset] = clonedStyles[numericLine];
         if (!clonedStyles[numericLine - offset]) {
@@ -860,7 +860,7 @@ export abstract class ITextBehavior<
     // we clone styles of all chars
     // after cursor onto the current line
     for (const index in this.styles[lineIndex]) {
-      const numIndex = parseInt(index, 10);
+      const numIndex = Number.parseInt(index, 10);
       if (numIndex >= charIndex) {
         someStyleIsCarryingOver = true;
         newLineStyles[numIndex - charIndex] = this.styles[lineIndex][index];
@@ -927,7 +927,7 @@ export abstract class ITextBehavior<
     // shift all char styles by quantity forward
     // 0,1,2,3 -> (charIndex=2) -> 0,1,3,4 -> (insert 2) -> 0,1,2,3,4
     for (const index in currentLineStylesCloned) {
-      const numericIndex = parseInt(index, 10);
+      const numericIndex = Number.parseInt(index, 10);
       if (numericIndex >= charIndex) {
         currentLineStyles[numericIndex + quantity] =
           currentLineStylesCloned[numericIndex];
