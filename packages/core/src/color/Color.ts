@@ -214,7 +214,7 @@ export class Color {
     const match = normalizeWs(color).match(reRGBa());
     if (match) {
       const [r, g, b] = match.slice(1, 4).map((value) => {
-        const parsedValue = parseFloat(value);
+        const parsedValue = Number.parseFloat(value);
         return value.endsWith('%')
           ? Math.round(parsedValue * 2.55)
           : parsedValue;
@@ -256,8 +256,8 @@ export class Color {
     const match1degrees = Color.parseAngletoDegrees(match[1]);
 
     const h = (((match1degrees % 360) + 360) % 360) / 360;
-    const s = parseFloat(match[2]) / 100;
-    const l = parseFloat(match[3]) / 100;
+    const s = Number.parseFloat(match[2]) / 100;
+    const l = Number.parseFloat(match[3]) / 100;
     let r: number;
     let g: number;
     let b: number;
@@ -306,7 +306,7 @@ export class Color {
         expandedValue = value.match(/.{2}/g)!;
       }
       const [r, g, b, a = 255] = expandedValue.map((hexCouple) =>
-        parseInt(hexCouple, 16),
+        Number.parseInt(hexCouple, 16),
       );
       return [r, g, b, a / 255];
     }
@@ -320,7 +320,7 @@ export class Color {
    */
   static parseAngletoDegrees(value: string): number {
     const lowercase = value.toLowerCase();
-    const numeric = parseFloat(lowercase);
+    const numeric = Number.parseFloat(lowercase);
 
     if (lowercase.includes('rad')) {
       return radiansToDegrees(numeric);
