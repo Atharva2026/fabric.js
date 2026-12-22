@@ -228,7 +228,7 @@ export class Textbox<
     }
     const lineStyles = this.styles[lineIndex];
     for (const charIndex in lineStyles) {
-      const charIndexNumber = parseInt(charIndex, 10);
+      const charIndexNumber = Number.parseInt(charIndex, 10);
       if (
         charIndexNumber >= offset &&
         (!shouldLimit || charIndexNumber < nextOffset!)
@@ -547,7 +547,7 @@ export class Textbox<
   _removeExtraneousStyles() {
     const linesToKeep = new Map();
     for (const prop in this._styleMap) {
-      const propNumber = parseInt(prop, 10);
+      const propNumber = Number.parseInt(prop, 10);
       if (this._textLines[propNumber]) {
         const lineIndex = this._styleMap[prop].line;
         linesToKeep.set(`${lineIndex}`, true);
