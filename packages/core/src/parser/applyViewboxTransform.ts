@@ -77,10 +77,10 @@ export function applyViewboxTransform(
   }
 
   const pasedViewBox = viewBoxAttr.match(reViewBoxAttrValue)!;
-  const minX = -parseFloat(pasedViewBox[1]);
-  const minY = -parseFloat(pasedViewBox[2]);
-  const viewBoxWidth = parseFloat(pasedViewBox[3]);
-  const viewBoxHeight = parseFloat(pasedViewBox[4]);
+  const minX = -Number.parseFloat(pasedViewBox[1]);
+  const minY = -Number.parseFloat(pasedViewBox[2]);
+  const viewBoxWidth = Number.parseFloat(pasedViewBox[3]);
+  const viewBoxHeight = Number.parseFloat(pasedViewBox[4]);
   parsedDim.minX = minX;
   parsedDim.minY = minY;
   parsedDim.viewBoxWidth = viewBoxWidth;
